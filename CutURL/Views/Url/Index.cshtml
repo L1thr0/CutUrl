@@ -1,0 +1,76 @@
+﻿@model IEnumerable<CutURL.Models.Url>
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Cut URL</h2>
+
+    <form asp-action="Create"
+          method="post"
+          class="d-flex justify-content-center gap-2 mb-4">
+
+        <input type="text"
+               name="longUrl"
+               class="form-control w-50"
+               placeholder="Enter URL"
+               required />
+
+        <button type="submit" class="btn btn-primary">
+            Cut
+        </button>
+
+    </form>
+
+    <table class="table table-bordered text-center">
+        <thead>
+            <tr>
+                <th>LongUrl</th>
+                <th>ShortUrl</th>
+                <th>CreationDate</th>
+                <th>Clicks</th>
+                <th>Control</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var url in Model)
+            {
+                <tr>
+                    <td>@url.LongUrl</td>
+                    <td>
+                        <a href="/@url.ShortUrl">
+                            @($"{Context.Request.Scheme}://{Context.Request.Host}/{url.ShortUrl}")
+                        </a>
+                    </td>
+                    <td>@url.CreationDate</td>
+                    <td>@url.Clicks</td>
+                    <td>
+
+                        <div class="d-flex justify-content-center gap-2">
+
+                            <a asp-action="Edit"
+                               asp-route-id="@url.Id"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <form asp-action="Delete"
+                                  asp-route-id="@url.Id"
+                                  method="post"
+                                  class="m-0">
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
